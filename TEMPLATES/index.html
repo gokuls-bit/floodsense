@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}FloodSense - AI-Powered Flood Prediction{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="text-center py-20 bg-blue-50">
+    <div class="max-w-4xl mx-auto px-4">
+        <h1 class="text-5xl font-extrabold text-gray-900">AI-Powered Flood Risk Prediction</h1>
+        <p class="mt-4 text-xl text-gray-600">
+            Leveraging real-time data and predictive analytics to protect communities in Ambala and beyond.
+        </p>
+        <div class="mt-8">
+            <a href="{% url 'dashboard' %}" class="inline-block px-8 py-3 bg-blue-700 text-white font-semibold rounded-lg shadow-md hover:bg-blue-800 transition-colors duration-300">
+                Go to Dashboard
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <h2 class="text-3xl font-bold text-gray-800">Why FloodSense?</h2>
+            <p class="mt-2 text-gray-600">Proactive monitoring for a safer future.</p>
+        </div>
+        <div class="mt-12 grid gap-8 md:grid-cols-3">
+            <div class="bg-gray-50 p-6 rounded-lg shadow">
+                <div class="text-4xl text-blue-600">🛰️</div>
+                <h3 class="mt-4 text-xl font-bold">Real-time Data</h3>
+                <p class="mt-2 text-gray-600">Aggregates satellite imagery, sensor readings, and weather forecasts.</p>
+            </div>
+            <div class="bg-gray-50 p-6 rounded-lg shadow">
+                <div class="text-4xl text-blue-600">🧠</div>
+                <h3 class="mt-4 text-xl font-bold">Predictive AI</h3>
+                <p class="mt-2 text-gray-600">Our models analyze trends to forecast flood events before they happen.</p>
+            </div>
+            <div class="bg-gray-50 p-6 rounded-lg shadow">
+                <div class="text-4xl text-blue-600">🔔</div>
+                <h3 class="mt-4 text-xl font-bold">Instant Alerts</h3>
+                <p class="mt-2 text-gray-600">Receive timely notifications to take preventative action.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

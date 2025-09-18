@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}User Dashboard - FloodSense{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+    <header class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">Welcome, {{ username }}!</h1>
+        <p class="text-gray-600">Real-time flood risk monitoring dashboard for Ambala, Haryana, and surrounding regions.</p>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Main content: Map and Chart -->
+        <div class="lg:col-span-2 space-y-8">
+            <!-- Map -->
+            <section class="bg-white p-6 rounded-lg shadow">
+                <h3 class="text-2xl font-bold mb-4">Live Flood Risk Map</h3>
+                <div id="mapid" class="h-96 rounded-lg shadow-inner z-0"></div>
+            </section>
+
+            <!-- Chart -->
+            <section class="bg-white p-6 rounded-lg shadow">
+                <h3 class="text-2xl font-bold mb-4">Sensor Data Trends</h3>
+                <div class="h-80">
+                    <canvas id="sensorChart"></canvas>
+                </div>
+            </section>
+        </div>
+
+        <!-- Sidebar: Alerts -->
+        <div class="lg:col-span-1">
+            <section class="bg-white p-6 rounded-lg shadow">
+                <h3 class="text-2xl font-bold mb-4">Recent Alerts</h3>
+                <div class="space-y-4">
+                    {% for alert in recent_alerts %}
+                    <div class="p-4 rounded-lg
+                        {% if alert.risk_level == 'SEVERE' %} bg-red-100 border-l-4 border-red-500
+                        {% elif alert.risk_level == 'HIGH' %} bg-orange-100 border-l-4 border-orange-500
+                        {% elif alert.risk_level == 'MEDIUM' %} bg-yellow-100 border-l-4 border-yellow-500
+                        {% else %} bg-blue-100 border-l-4 border-blue-500 {% endif %}">
+                        <p class="font-bold text-gray-800">{{ alert.location.name }} - <span class="
+                            {% if alert.risk_level == 'SEVERE' %} text-red-600
+                            {% elif alert.risk_level == 'HIGH' %} text-orange-600
+                            {% elif alert.risk_level == 'MEDIUM' %} text-yellow-600
+                            {% else %} text-blue-600 {% endif %}">{{ alert.get_risk_level_display }} Risk</span></p>
+                        <p class="text-sm text-gray-600">{{ alert.message }}</p>
+                        <p class="text-xs text-gray-500 text-right">{{ alert.timestamp|date:"M d, Y, P" }}</p>
+                    </div>
+                    {% empty %}
+                    <p class="text-gray-500">No recent alerts.</p>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<!-- Data passed from Django view to JavaScript -->
+{{ map_locations_json|json_script:"map-locations-data" }}
+{{ chart_data_json|json_script:"chart-data" }}
+{% endblock %}
+
+{% block extra_scripts %}
+<!-- Leaflet JS for maps -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<!-- Chart.js for charts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- Custom dashboard script -->
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}
+
